@@ -1,12 +1,12 @@
 # 🎮 PokéExplorer
 
-Aplikasi mobile React Native untuk menjelajahi data Pokémon menggunakan [PokeAPI](https://pokeapi.co). Dibangun sebagai bagian dari Misi 11 Praktikum Mobile Programming.
+Aplikasi mobile React Native untuk menjelajahi data Pokémon menggunakan [PokeAPI](https://pokeapi.co). Dibangun sebagai bagian dari Misi 11 Praktikum Pemrograman Mobile(React Native).
 
 ---
 
 ## 📱 Deskripsi Aplikasi
 
-PokéExplorer memungkinkan pengguna untuk menelusuri daftar Pokémon, mencari berdasarkan nama atau nomor, melihat detail lengkap, menyimpan favorit, serta mengurutkan dan memfilter data — semuanya dengan UI yang responsif dan animasi yang halus.
+PokéExplorer memungkinkan pengguna untuk menelusuri daftar Pokémon, mencari berdasarkan nama atau nomor, melihat detail lengkap, menyimpan favorit, serta mengurutkan dan memfilter data semuanya dengan UI yang responsif dan animasi yang halus.
 
 ---
 
@@ -87,7 +87,7 @@ PokéExplorer memungkinkan pengguna untuk menelusuri daftar Pokémon, mencari be
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/USERNAME/poke-explorer.git
+git clone https://github.com/eykelagitha/PokeExplorer.git
 cd poke-explorer
 
 # 2. Install dependencies
@@ -105,8 +105,8 @@ npx expo start
 
 ## 🔗 Link
 
-- **Expo Snack:** [https://snack.expo.dev/@USERNAME/poke-explorer](https://snack.expo.dev)
-- **GitHub Repo:** [https://github.com/USERNAME/poke-explorer](https://github.com)
+- **Expo Snack:** [https://snack.expo.dev/@eykel21/pokeexplorer](https://snack.expo.dev)
+- **GitHub Repo:** [https://github.com/eykelagitha/PokeExplorer.git](https://github.com)
 
 ---
 
