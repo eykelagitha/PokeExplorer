@@ -16,6 +16,8 @@ import {
   StatusBar,
   Platform,
 } from 'react-native';
+// Jalankan: npx expo install @react-native-async-storage/async-storage
+// lalu: npx expo start --clear
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { width } = Dimensions.get('window');
@@ -44,6 +46,8 @@ function SkeletonCard() {
         Animated.timing(anim, { toValue: 0.3, duration: 800, useNativeDriver: true }),
       ])
     ).start();
+    // anim adalah Animated.Value dari useRef — nilainya stabil dan tidak perlu di-dependency
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -275,10 +279,14 @@ export default function App() {
         toValue: 1, duration: 600, useNativeDriver: true,
       }).start();
     }
+    // fadeAnim adalah Animated.Value dari useRef — stabil, tidak perlu di-dependency
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     fetchPokemon(0, false);
+    // fetchPokemon dibungkus useCallback dengan dep kosong — aman dipanggil sekali saat mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── Filter + Sort ─────────────────────────────────────────────────────────
@@ -391,28 +399,34 @@ export default function App() {
       </View>
 
       {/* Filter + Sort Bar */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filterBar}>
-        <TouchableOpacity
-          style={[styles.chip, showFavOnly && styles.chipActive]}
-          onPress={() => setShowFavOnly(!showFavOnly)}
+      <View style={styles.filterBarWrapper}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.filterBarContent}
         >
-          <Text style={[styles.chipText, showFavOnly && styles.chipTextActive]}>⭐ Favorit</Text>
-        </TouchableOpacity>
-        {[
-          { key: 'id-asc', label: '# Naik' },
-          { key: 'id-desc', label: '# Turun' },
-          { key: 'name-asc', label: 'A-Z' },
-          { key: 'name-desc', label: 'Z-A' },
-        ].map((s) => (
           <TouchableOpacity
-            key={s.key}
-            style={[styles.chip, sortOrder === s.key && styles.chipActive]}
-            onPress={() => setSortOrder(s.key)}
+            style={[styles.chip, showFavOnly && styles.chipActive]}
+            onPress={() => setShowFavOnly(!showFavOnly)}
           >
-            <Text style={[styles.chipText, sortOrder === s.key && styles.chipTextActive]}>{s.label}</Text>
+            <Text style={[styles.chipText, showFavOnly && styles.chipTextActive]}>⭐ Favorit</Text>
           </TouchableOpacity>
-        ))}
-      </ScrollView>
+          {[
+            { key: 'id-asc', label: '# Naik' },
+            { key: 'id-desc', label: '# Turun' },
+            { key: 'name-asc', label: 'A-Z' },
+            { key: 'name-desc', label: 'Z-A' },
+          ].map((s) => (
+            <TouchableOpacity
+              key={s.key}
+              style={[styles.chip, sortOrder === s.key && styles.chipActive]}
+              onPress={() => setSortOrder(s.key)}
+            >
+              <Text style={[styles.chipText, sortOrder === s.key && styles.chipTextActive]}>{s.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+      </View>
 
       {/* List */}
       <FlatList
@@ -461,7 +475,8 @@ const styles = StyleSheet.create({
   searchInput: { backgroundColor: '#F0F0F0', borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8, fontSize: 15 },
 
   // Filter bar
-  filterBar: { flexGrow: 0, paddingHorizontal: 10, paddingVertical: 8, backgroundColor: '#FFF' },
+  filterBarWrapper: { backgroundColor: '#FFF', elevation: 1, borderBottomWidth: 1, borderBottomColor: '#EEE' },
+  filterBarContent: { paddingHorizontal: 10, paddingVertical: 8, alignItems: 'center' },
   chip: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20, backgroundColor: '#EEE', marginRight: 8 },
   chipActive: { backgroundColor: '#E3350D' },
   chipText: { fontSize: 13, color: '#555' },
